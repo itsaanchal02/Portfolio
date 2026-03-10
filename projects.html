@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Projects | Aanchal</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <style>
+    .page-hero {
+      padding: 10rem 5rem 5rem;
+      background: var(--bg2);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .page-hero::after {
+      content: 'PROJECTS';
+      position: absolute;
+      right: 3rem;
+      bottom: -1rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 6rem;
+      font-weight: 300;
+      color: rgba(181,84,26,0.06);
+      letter-spacing: 8px;
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .page-hero-inner { max-width: 1140px; margin: 0 auto; }
+
+    .page-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 6vw, 5rem);
+      font-weight: 300;
+      line-height: 1.05;
+      color: var(--text);
+      animation: fadeUp 0.7s 0.1s both;
+    }
+
+    .page-title em { color: var(--accent); font-style: italic; }
+
+    .page-sub {
+      margin-top: 1rem;
+      color: var(--muted);
+      font-size: 1rem;
+      animation: fadeUp 0.7s 0.25s both;
+    }
+
+    /* ── PROJECTS ── */
+    #projects { background: var(--bg); }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(480px, 1fr));
+      gap: 2rem;
+    }
+
+    .proj-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      transition: transform 0.35s, box-shadow 0.35s;
+      position: relative;
+    }
+
+    .proj-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 48px rgba(181,84,26,0.1);
+    }
+
+    .proj-card-top {
+      height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .proj-card-top.gesture {
+      background: linear-gradient(135deg, #fdf0e6, #f7dfc8);
+    }
+
+    .proj-card-top.tourism {
+      background: linear-gradient(135deg, #e8f0f7, #cddff0);
+    }
+
+    .proj-icon {
+      font-size: 5rem;
+      opacity: 0.5;
+    }
+
+    .proj-num {
+      position: absolute;
+      top: 1.2rem;
+      right: 1.5rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 4rem;
+      font-weight: 300;
+      color: rgba(181,84,26,0.12);
+      line-height: 1;
+    }
+
+    .proj-body { padding: 2rem 2.5rem; }
+
+    .proj-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.7rem;
+      font-weight: 300;
+      color: var(--text);
+      margin-bottom: 0.7rem;
+    }
+
+    .proj-desc {
+      font-size: 0.92rem;
+      color: var(--muted);
+      line-height: 1.8;
+      margin-bottom: 1.5rem;
+    }
+
+    .proj-features {
+      list-style: none;
+      margin-bottom: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .proj-features li {
+      font-size: 0.85rem;
+      color: var(--text);
+      padding-left: 1.2rem;
+      position: relative;
+    }
+
+    .proj-features li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-size: 0.7rem;
+    }
+
+    .proj-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+    /* ── HONORS ── */
+    #honors { background: var(--bg2); }
+
+    .honors-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .honor-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 2rem;
+      display: flex;
+      gap: 1.2rem;
+      align-items: flex-start;
+      transition: box-shadow 0.3s, transform 0.3s;
+    }
+
+    .honor-card:hover {
+      box-shadow: var(--shadow);
+      transform: translateY(-3px);
+    }
+
+    .honor-icon {
+      width: 40px; height: 40px;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .honor-text {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    @keyframes fadeUp {
+      from { opacity:0; transform: translateY(20px); }
+      to   { opacity:1; transform: translateY(0); }
+    }
+
+    @media (max-width: 700px) {
+      .page-hero { padding: 9rem 1.5rem 4rem; }
+      .projects-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">Aanchal.</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="experience.html">Experience</a></li>
+    <li><a href="projects.html">Projects</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <span class="label">Portfolio</span>
+    <h1 class="page-title">Selected <em>Projects</em><br/>&amp; Achievements.</h1>
+    <p class="page-sub">Things I've built, problems I've solved, and awards I've earned.</p>
+  </div>
+</div>
+
+<section id="projects">
+  <div class="section-inner">
+    <span class="label reveal">Projects</span>
+    <h2 class="section-title reveal">What I've <em>built</em>.</h2>
+
+    <div class="projects-grid">
+      <div class="proj-card reveal">
+        <div class="proj-card-top gesture">
+          <div class="proj-icon">🤖</div>
+          <div class="proj-num">01</div>
+        </div>
+        <div class="proj-body">
+          <h3 class="proj-title">Hand Gesture Recognition</h3>
+          <p class="proj-desc">A real-time gesture recognition system enabling gesture-based computer control through live webcam integration and deep learning models.</p>
+          <ul class="proj-features">
+            <li>Built with CNNs for high-accuracy real-time predictions</li>
+            <li>Webcam integration for live gesture-based control</li>
+            <li>MediaPipe for hand landmark detection</li>
+          </ul>
+          <div class="proj-tags">
+            <span class="tag">Python</span>
+            <span class="tag">TensorFlow</span>
+            <span class="tag">OpenCV</span>
+            <span class="tag">MediaPipe</span>
+            <span class="tag">CNN</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="proj-card reveal" style="transition-delay:0.15s">
+        <div class="proj-card-top tourism">
+          <div class="proj-icon">🗺️</div>
+          <div class="proj-num">02</div>
+        </div>
+        <div class="proj-body">
+          <h3 class="proj-title">Tourism Website</h3>
+          <p class="proj-desc">A fully responsive tourism platform with interactive maps, user reviews, and a clean UI that improved user engagement through dynamic content.</p>
+          <ul class="proj-features">
+            <li>Responsive design across all screen sizes</li>
+            <li>Interactive maps and location features</li>
+            <li>User review system with dynamic content</li>
+          </ul>
+          <div class="proj-tags">
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">Responsive</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="honors">
+  <div class="section-inner">
+    <span class="label reveal">Recognition</span>
+    <h2 class="section-title reveal">Honors &amp; <em>Awards</em>.</h2>
+
+    <div class="honors-grid">
+      <div class="honor-card reveal">
+        <div class="honor-icon">🥇</div>
+        <p class="honor-text">Secured <strong>1st position</strong> in the Street Play at the AAGHAAZ event</p>
+      </div>
+      <div class="honor-card reveal" style="transition-delay:0.1s">
+        <div class="honor-icon">🎭</div>
+        <p class="honor-text">Coordinator of the <strong>Theater Committee</strong> at the Rhythm event, 2023</p>
+      </div>
+      <div class="honor-card reveal" style="transition-delay:0.2s">
+        <div class="honor-icon">🌿</div>
+        <p class="honor-text">Attended <strong>National Integration Camp</strong> at G.J. University, Hisar</p>
+      </div>
+      <div class="honor-card reveal" style="transition-delay:0.3s">
+        <div class="honor-icon">🎓</div>
+        <p class="honor-text"><strong>Mentor</strong> for the Student Induction Program in 2022–23 and 2023–24</p>
+      </div>
+      <div class="honor-card reveal" style="transition-delay:0.4s">
+        <div class="honor-icon">💻</div>
+        <p class="honor-text">Solved <strong>250+ DSA problems</strong> on LeetCode and GeeksForGeeks</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="foot-name">Aanchal · Software Engineer</span>
+  <div class="foot-links">
+    <a href="index.html">Home</a>
+    <a href="experience.html">Experience</a>
+    <a href="projects.html">Projects</a>
+    <a href="contact.html">Contact</a>
+  </div>
+  <span class="foot-copy">© 2025 Aanchal</span>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact | Aanchal</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <style>
+    .page-hero {
+      padding: 10rem 5rem 5rem;
+      background: var(--bg2);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .page-hero::after {
+      content: 'HELLO';
+      position: absolute;
+      right: 3rem;
+      bottom: -1rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 8rem;
+      font-weight: 300;
+      color: rgba(181,84,26,0.06);
+      letter-spacing: 8px;
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .page-hero-inner { max-width: 1140px; margin: 0 auto; }
+
+    .page-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 6vw, 5rem);
+      font-weight: 300;
+      line-height: 1.05;
+      color: var(--text);
+      animation: fadeUp 0.7s 0.1s both;
+    }
+
+    .page-title em { color: var(--accent); font-style: italic; }
+
+    .page-sub {
+      margin-top: 1rem;
+      color: var(--muted);
+      font-size: 1rem;
+      animation: fadeUp 0.7s 0.25s both;
+    }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--bg); }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    /* Left — info */
+    .contact-info-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 300;
+      color: var(--text);
+      margin-bottom: 2rem;
+      line-height: 1.3;
+    }
+
+    .contact-info-title em { color: var(--accent); font-style: italic; }
+
+    .contact-links-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .contact-link-item {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .contact-link-item:first-child { border-top: 1px solid var(--border); }
+
+    .contact-link-item a,
+    .contact-link-item span {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.3rem 0;
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.9rem;
+      transition: color 0.25s, padding-left 0.25s;
+    }
+
+    .contact-link-item a:hover { color: var(--accent); padding-left: 0.5rem; }
+
+    .link-label {
+      font-size: 0.68rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .link-arrow { color: var(--accent); font-size: 1.1rem; }
+
+    /* Right — form */
+    .contact-form-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 3rem;
+    }
+
+    .form-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 300;
+      margin-bottom: 2rem;
+      color: var(--text);
+    }
+
+    .form-group { margin-bottom: 1.5rem; }
+
+    .form-group label {
+      display: block;
+      font-size: 0.7rem;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.9rem 1rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.25s;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .form-group textarea {
+      height: 130px;
+      resize: vertical;
+    }
+
+    .form-success {
+      display: none;
+      background: #f0faf0;
+      border: 1px solid #b8e0b8;
+      color: #2d7a2d;
+      padding: 1rem 1.5rem;
+      font-size: 0.88rem;
+      margin-top: 1rem;
+    }
+
+    /* ── GITHUB GUIDE ── */
+    #github-guide { background: var(--bg2); }
+
+    .guide-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .guide-step {
+      display: grid;
+      grid-template-columns: 80px 1fr;
+      gap: 2rem;
+      align-items: start;
+      padding: 2rem 2.5rem;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      transition: background 0.25s;
+    }
+
+    .guide-step:last-child { border-bottom: none; }
+    .guide-step:hover { background: var(--bg); }
+
+    .step-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.5rem;
+      font-weight: 300;
+      color: rgba(181,84,26,0.2);
+      line-height: 1;
+      padding-top: 0.3rem;
+    }
+
+    .step-title {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 0.5rem;
+    }
+
+    .step-desc {
+      font-size: 0.87rem;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    .step-code {
+      display: inline-block;
+      margin-top: 0.6rem;
+      background: var(--text);
+      color: #e8d5b0;
+      font-family: 'Courier New', monospace;
+      font-size: 0.78rem;
+      padding: 0.4rem 0.9rem;
+      letter-spacing: 0.5px;
+    }
+
+    @keyframes fadeUp {
+      from { opacity:0; transform: translateY(20px); }
+      to   { opacity:1; transform: translateY(0); }
+    }
+
+    @media (max-width: 800px) {
+      .page-hero { padding: 9rem 1.5rem 4rem; }
+      .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .contact-form-wrap { padding: 2rem 1.5rem; }
+      .guide-step { grid-template-columns: 50px 1fr; gap: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">Aanchal.</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="experience.html">Experience</a></li>
+    <li><a href="projects.html">Projects</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <span class="label">Get In Touch</span>
+    <h1 class="page-title">Let's <em>connect</em>.<br/>I'd love to talk.</h1>
+    <p class="page-sub">Open to collaborations, opportunities, or just a friendly hello.</p>
+  </div>
+</div>
+
+<!-- Contact -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="contact-grid">
+
+      <!-- Left -->
+      <div class="reveal">
+        <h3 class="contact-info-title">Drop me a message<br/>or find me <em>online</em>.</h3>
+        <ul class="contact-links-list">
+          <li class="contact-link-item">
+            <a href="/cdn-cgi/l/email-protection#cfaeaea1aca7aea3e1a8a0aaa3fefbfc8fa8a2aea6a3e1aca0a2">
+              <div>
+                <div class="link-label">Email</div>
+                <div><span class="__cf_email__" data-cfemail="b1d0d0dfd2d9d0dd9fd6ded4dd808582f1d6dcd0d8dd9fd2dedc">[email&#160;protected]</span></div>
+              </div>
+              <span class="link-arrow">→</span>
+            </a>
+          </li>
+          <li class="contact-link-item">
+            <a href="https://linkedin.com/in/aanchal-goel29042002" target="_blank">
+              <div>
+                <div class="link-label">LinkedIn</div>
+                <div>aanchal-goel29042002</div>
+              </div>
+              <span class="link-arrow">→</span>
+            </a>
+          </li>
+          <li class="contact-link-item">
+            <a href="https://github.com/itsaanchal02" target="_blank">
+              <div>
+                <div class="link-label">GitHub</div>
+                <div>itsaanchal02</div>
+              </div>
+              <span class="link-arrow">→</span>
+            </a>
+          </li>
+          <li class="contact-link-item">
+            <span>
+              <div>
+                <div class="link-label">Phone</div>
+                <div>+91-8686001516</div>
+              </div>
+            </span>
+          </li>
+          <li class="contact-link-item">
+            <span>
+              <div>
+                <div class="link-label">Location</div>
+                <div>Panipat, Haryana, India</div>
+              </div>
+            </span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Right — form -->
+      <div class="contact-form-wrap reveal" style="transition-delay:0.15s">
+        <div class="form-title">Send a message</div>
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" id="f-name" placeholder="e.g. Priya Sharma"/>
+        </div>
+        <div class="form-group">
+          <label>Your Email</label>
+          <input type="email" id="f-email" placeholder="you@example.com"/>
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea id="f-msg" placeholder="Say hello, propose a project, or ask anything..."></textarea>
+        </div>
+        <button class="btn btn-filled" onclick="handleSend()" style="width:100%;">Send Message →</button>
+        <div class="form-success" id="form-success">
+          ✓ Thanks for reaching out! Aanchal will get back to you shortly.
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<footer>
+  <span class="foot-name">Aanchal · Software Engineer</span>
+  <div class="foot-links">
+    <a href="index.html">Home</a>
+    <a href="experience.html">Experience</a>
+    <a href="projects.html">Projects</a>
+    <a href="contact.html">Contact</a>
+  </div>
+  <span class="foot-copy">© 2025 Aanchal</span>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="js/main.js"></script>
+<script>
+  function handleSend() {
+    const name = document.getElementById('f-name').value.trim();
+    const email = document.getElementById('f-email').value.trim();
+    const msg = document.getElementById('f-msg').value.trim();
+    if (!name || !email || !msg) {
+      alert('Please fill in all fields before sending.');
+      return;

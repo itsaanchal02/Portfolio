@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Experience | Aanchal</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <style>
+    .page-hero {
+      padding: 10rem 5rem 5rem;
+      background: var(--bg2);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .page-hero::after {
+      content: 'WORK';
+      position: absolute;
+      right: 4rem;
+      bottom: -1rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 8rem;
+      font-weight: 300;
+      color: rgba(181,84,26,0.06);
+      letter-spacing: 10px;
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .page-hero-inner { max-width: 1140px; margin: 0 auto; }
+
+    .page-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 6vw, 5rem);
+      font-weight: 300;
+      line-height: 1.05;
+      color: var(--text);
+      animation: fadeUp 0.7s 0.1s both;
+    }
+
+    .page-title em { color: var(--accent); font-style: italic; }
+
+    .page-sub {
+      margin-top: 1rem;
+      color: var(--muted);
+      font-size: 1rem;
+      animation: fadeUp 0.7s 0.25s both;
+    }
+
+    /* ── TIMELINE ── */
+    #experience { background: var(--bg); }
+
+    .timeline {
+      position: relative;
+      padding-left: 2rem;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 1px;
+      background: var(--border);
+    }
+
+    .tl-item {
+      position: relative;
+      padding: 0 0 4rem 3.5rem;
+    }
+
+    .tl-item:last-child { padding-bottom: 0; }
+
+    .tl-dot {
+      position: absolute;
+      left: -0.45rem;
+      top: 0.4rem;
+      width: 14px; height: 14px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 2px solid var(--accent);
+      transition: background 0.3s;
+    }
+
+    .tl-item:hover .tl-dot { background: var(--accent); }
+
+    .tl-date {
+      font-size: 0.72rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    .tl-company {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      font-weight: 300;
+      color: var(--text);
+      margin-bottom: 0.2rem;
+    }
+
+    .tl-role {
+      font-size: 0.82rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .tl-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 2rem 2.5rem;
+      transition: box-shadow 0.3s, transform 0.3s;
+    }
+
+    .tl-card:hover {
+      box-shadow: var(--shadow);
+      transform: translateY(-3px);
+    }
+
+    .tl-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .tl-bullets li {
+      font-size: 0.92rem;
+      color: var(--muted);
+      line-height: 1.8;
+      padding-left: 1.5rem;
+      position: relative;
+    }
+
+    .tl-bullets li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-size: 0.7rem;
+      top: 0.3rem;
+    }
+
+    .tl-highlight {
+      display: inline-flex;
+      gap: 0.5rem;
+      align-items: center;
+      margin-top: 1.5rem;
+    }
+
+    .metric-badge {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      padding: 0.4rem 0.9rem;
+      font-size: 0.78rem;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    /* ── SKILLS full ── */
+    #skills { background: var(--bg2); }
+
+    .skills-categories {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+    }
+
+    .skill-cat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 2rem;
+      transition: box-shadow 0.3s;
+    }
+
+    .skill-cat:hover { box-shadow: var(--shadow); }
+
+    .skill-cat-title {
+      font-size: 0.72rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.2rem;
+      padding-bottom: 0.8rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+    .skill-tag {
+      font-size: 0.78rem;
+      padding: 0.32rem 0.75rem;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      transition: all 0.2s;
+    }
+
+    .skill-tag:hover {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    @keyframes fadeUp {
+      from { opacity:0; transform: translateY(20px); }
+      to   { opacity:1; transform: translateY(0); }
+    }
+
+    @media (max-width: 700px) {
+      .page-hero { padding: 9rem 1.5rem 4rem; }
+      .tl-item { padding-left: 2rem; }
+      .tl-card { padding: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">Aanchal.</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="experience.html">Experience</a></li>
+    <li><a href="projects.html">Projects</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- Page Hero -->
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <span class="label">Career Path</span>
+    <h1 class="page-title">Work <em>Experience</em><br/>&amp; Skills.</h1>
+    <p class="page-sub">My professional journey so far — roles, impact, and the tools I've used.</p>
+  </div>
+</div>
+
+<!-- Experience Timeline -->
+<section id="experience">
+  <div class="section-inner">
+    <span class="label reveal">Timeline</span>
+    <h2 class="section-title reveal">Where I've <em>worked</em>.</h2>
+
+    <div class="timeline">
+
+      <!-- Ohanvi -->
+      <div class="tl-item reveal">
+        <div class="tl-dot"></div>
+        <div class="tl-date">Nov 2025 — Present</div>
+        <div class="tl-company">Ohanvi Technologies</div>
+        <div class="tl-role">Software Engineer · Remote</div>
+        <div class="tl-card">
+          <ul class="tl-bullets">
+            <li>Designing and implementing new backend features using <strong>Java</strong> and <strong>Spring Boot</strong> based on business requirements.</li>
+            <li>Handling client-reported issues by analyzing root causes, fixing bugs, and delivering timely solutions to ensure system stability.</li>
+            <li>Managing end-to-end project tasks including requirement understanding, task breakdown, prioritization, and progress tracking.</li>
+            <li>Collaborating directly with clients, developers, and QA teams to clarify requirements and deliver high-quality features.</li>
+            <li>Improving existing backend services and APIs to enhance performance, scalability, and maintainability.</li>
+          </ul>
+          <div class="tl-highlight">
+            <span class="metric-badge">Java</span>
+            <span class="metric-badge">Spring Boot</span>
+            <span class="metric-badge">REST API</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- KPMG -->
+      <div class="tl-item reveal">
+        <div class="tl-dot"></div>
+        <div class="tl-date">Mar 2025 — Jul 2025</div>
+        <div class="tl-company">KPMG</div>
+        <div class="tl-role">Graduate Trainee · Chandigarh, India</div>
+        <div class="tl-card">
+          <ul class="tl-bullets">
+            <li>Managing project tasks and workflows using <strong>Jira</strong>, along with preparing detailed progress reports.</li>
+            <li>Used <strong>kubectl</strong> to inspect pods, view logs, check deployments, and troubleshoot microservices running on Kubernetes.</li>
+            <li>Developed and deployed backend services using <strong>Spring Boot</strong>, <strong>PostgreSQL</strong>, and <strong>Kafka</strong>.</li>
+            <li>Conducted black-box testing to ensure functional reliability and reduced defects by 15%.</li>
+          </ul>
+          <div class="tl-highlight">
+            <span class="metric-badge">↑ 20% API Speed</span>
+            <span class="metric-badge">↓ 15% Defects</span>
+            <span class="metric-badge">Kafka</span>
+            <span class="metric-badge">Kubernetes</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Infinizi -->
+      <div class="tl-item reveal">
+        <div class="tl-dot"></div>
+        <div class="tl-date">Jan 2025 — Mar 2025</div>
+        <div class="tl-company">Infinizi</div>
+        <div class="tl-role">Subject Matter Expert · Remote</div>
+        <div class="tl-card">
+          <ul class="tl-bullets">
+            <li>Provided expert-level support on academic and technical assignments related to <strong>Database Management</strong>, <strong>Network Security</strong>, and core Computer Science subjects.</li>
+          </ul>
+          <div class="tl-highlight">
+            <span class="metric-badge">DBMS</span>
+            <span class="metric-badge">Network Security</span>
+            <span class="metric-badge">CS Fundamentals</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Education -->
+      <div class="tl-item reveal">
+        <div class="tl-dot"></div>
+        <div class="tl-date">Dec 2021 — Jun 2025</div>
+        <div class="tl-company">DCRUST University</div>
+        <div class="tl-role">B.Tech — Computer Science & Engineering</div>
+        <div class="tl-card">
+          <ul class="tl-bullets">
+            <li>Graduated with a <strong>GPA of 8.5/10.0</strong>.</li>
+            <li>Coursework: Data Structures & Algorithms, OOP, OS, DBMS, Computer Networks, Distributed Systems, Software Engineering.</li>
+          </ul>
+          <div class="tl-highlight">
+            <span class="metric-badge">GPA 8.5 / 10</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- Skills Section -->
+<section id="skills">
+  <div class="section-inner">
+    <span class="label reveal">Technical Skills</span>
+    <h2 class="section-title reveal">My <em>toolkit</em>.</h2>
+
+    <div class="skills-categories">
+      <div class="skill-cat reveal">
+        <div class="skill-cat-title">Languages</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Java</span>
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">C++</span>
+          <span class="skill-tag">C</span>
+          <span class="skill-tag">SQL</span>
+          <span class="skill-tag">HTML</span>
+          <span class="skill-tag">CSS</span>
+        </div>
+      </div>
+      <div class="skill-cat reveal" style="transition-delay:0.1s">
+        <div class="skill-cat-title">Frameworks & Tools</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Spring Boot</span>
+          <span class="skill-tag">Docker</span>
+          <span class="skill-tag">Kafka</span>
+          <span class="skill-tag">PostgreSQL</span>
+          <span class="skill-tag">Git</span>
+          <span class="skill-tag">Postman</span>
+          <span class="skill-tag">Cucumber</span>
+        </div>
+      </div>
+      <div class="skill-cat reveal" style="transition-delay:0.2s">
+        <div class="skill-cat-title">Data Science</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Statistical Analysis</span>
+          <span class="skill-tag">Data Visualization</span>
+          <span class="skill-tag">Regression</span>
+          <span class="skill-tag">Classification</span>
+          <span class="skill-tag">Clustering</span>
+          <span class="skill-tag">Data Mining</span>
+        </div>
+      </div>
+      <div class="skill-cat reveal" style="transition-delay:0.3s">
+        <div class="skill-cat-title">Other</div>
+        <div class="skill-tags">
+          <span class="skill-tag">REST API</span>
+          <span class="skill-tag">Microservices</span>
+          <span class="skill-tag">Gen AI</span>
+          <span class="skill-tag">Kubernetes</span>
+          <span class="skill-tag">Jira</span>
+          <span class="skill-tag">pgAdmin</span>
+          <span class="skill-tag">Intellij IDEA</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="foot-name">Aanchal · Software Engineer</span>
+  <div class="foot-links">
+    <a href="index.html">Home</a>
+    <a href="experience.html">Experience</a>
+    <a href="projects.html">Projects</a>
+    <a href="contact.html">Contact</a>
+  </div>
+  <span class="foot-copy">© 2025 Aanchal</span>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Aanchal | Software Engineer</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <style>
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: 5rem;
+      background: var(--bg);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #hero::before {
+      content: '';
+      position: absolute;
+      top: 0; right: 0;
+      width: 55%;
+      height: 100%;
+      background: var(--bg2);
+      clip-path: polygon(12% 0, 100% 0, 100% 100%, 0% 100%);
+      z-index: 0;
+    }
+
+    .hero-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 5rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+      width: 100%;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.72rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.15s forwards;
+    }
+
+    .hero-badge-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%,100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.4); }
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.2rem, 5.5vw, 5rem);
+      font-weight: 300;
+      line-height: 1.08;
+      color: var(--text);
+      opacity: 0;
+      animation: fadeUp 0.7s 0.3s forwards;
+    }
+
+    h1 em { color: var(--accent); font-style: italic; }
+
+    .hero-desc {
+      margin-top: 1.8rem;
+      font-size: 1rem;
+      color: var(--muted);
+      line-height: 1.85;
+      max-width: 460px;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.45s forwards;
+    }
+
+    .hero-cta {
+      margin-top: 2.8rem;
+      display: flex;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.6s forwards;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 3rem;
+      margin-top: 3.5rem;
+      padding-top: 2.5rem;
+      border-top: 1px solid var(--border);
+      opacity: 0;
+      animation: fadeUp 0.7s 0.75s forwards;
+    }
+
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.4rem;
+      font-weight: 300;
+      color: var(--accent);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.72rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 0.3rem;
+    }
+
+    /* ── PHOTO ── */
+    .hero-photo-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      animation: fadeIn 1s 0.4s forwards;
+      position: relative;
+    }
+
+    .photo-frame {
+      position: relative;
+      width: 360px;
+      height: 440px;
+    }
+
+    .photo-frame::before {
+      content: '';
+      position: absolute;
+      top: -12px; left: -12px;
+      width: 100%; height: 100%;
+      border: 2px solid var(--accent);
+      opacity: 0.3;
+      z-index: 0;
+    }
+
+    .photo-frame::after {
+      content: '';
+      position: absolute;
+      bottom: -12px; right: -12px;
+      width: 50%; height: 50%;
+      background: var(--accent);
+      opacity: 0.07;
+      z-index: 0;
+    }
+
+    .photo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      position: relative;
+      z-index: 1;
+      display: block;
+    }
+
+    /* Placeholder when no real photo */
+    .photo-placeholder {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(145deg, #ede8e0, #d9cfc4);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      z-index: 1;
+      gap: 0.8rem;
+    }
+
+    .photo-placeholder svg {
+      width: 80px; height: 80px;
+      fill: #b0a090;
+    }
+
+    .photo-placeholder p {
+      font-size: 0.72rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #b0a090;
+    }
+
+    .photo-tag {
+      position: absolute;
+      bottom: 2rem;
+      left: -1.5rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.9rem 1.3rem;
+      box-shadow: var(--shadow);
+      z-index: 2;
+    }
+
+    .photo-tag-title {
+      font-size: 0.7rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .photo-tag-val {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      color: var(--accent);
+      margin-top: 0.15rem;
+    }
+
+    /* ── ABOUT SECTION ── */
+    #about { background: var(--bg2); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .about-text p {
+      font-size: 0.98rem;
+      color: var(--muted);
+      line-height: 1.9;
+      margin-bottom: 1.4rem;
+    }
+
+    .about-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.9rem;
+    }
+
+    .about-list li {
+      font-size: 0.85rem;
+      color: var(--text);
+      display: flex;
+      gap: 0.6rem;
+      align-items: baseline;
+    }
+
+    .about-list li::before {
+      content: '→';
+      color: var(--accent);
+      font-size: 0.75rem;
+      flex-shrink: 0;
+    }
+
+    .about-highlight {
+      background: var(--surface);
+      border-left: 3px solid var(--accent);
+      padding: 2rem;
+      margin-top: 2rem;
+    }
+
+    .about-highlight blockquote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      font-style: italic;
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* ── SKILL PREVIEW ── */
+    #skill-preview { background: var(--bg); }
+
+    .skill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-bottom: 1rem;
+    }
+
+    .skill-pill {
+      padding: 0.5rem 1.2rem;
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--text);
+      background: var(--surface);
+      border-radius: 2px;
+      transition: all 0.25s;
+    }
+
+    .skill-pill:hover {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    /* ── KEYFRAMES ── */
+    @keyframes fadeUp {
+      from { opacity:0; transform: translateY(22px); }
+      to   { opacity:1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity:0; }
+      to   { opacity:1; }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      #hero::before { display: none; }
+      .hero-inner { grid-template-columns: 1fr; padding: 0 1.5rem; gap: 3rem; }
+      .hero-photo-wrap { order: -1; }
+      .photo-frame { width: 280px; height: 340px; }
+      .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="nav-logo">Aanchal.</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="experience.html">Experience</a></li>
+    <li><a href="projects.html">Projects</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge">
+        <span class="hero-badge-dot"></span>
+        Available for opportunities
+      </div>
+      <h1>Hi, I'm<br/><em>Aanchal</em>.<br/>Software Engineer.</h1>
+      <p class="hero-desc">
+        Backend engineer crafting scalable, high-performance systems with Java & Spring Boot. Passionate about clean architecture, microservices, and solving real-world problems.
+      </p>
+      <div class="hero-cta">
+        <a href="experience.html" class="btn btn-filled">View My Work</a>
+        <a href="contact.html" class="btn btn-outline">Get In Touch</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="stat-num">1+</div>
+          <div class="stat-label">Years Experience</div>
+        </div>
+        <div>
+          <div class="stat-num">250+</div>
+          <div class="stat-label">DSA Problems</div>
+        </div>
+        <div>
+          <div class="stat-num">8.5</div>
+          <div class="stat-label">CGPA / 10</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-photo-wrap">
+      <div class="photo-frame">
+        <img src="images/aanchal.png" alt="Aanchal" class="photo-img" style="object-position:top;"/>
+        <div class="photo-tag">
+          <div class="photo-tag-title">Current Role</div>
+          <div class="photo-tag-val">Software Engineer</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <span class="label">About Me</span>
+        <h2 class="section-title" style="margin-bottom:1.5rem;">Building things<br/>that <em>matter</em>.</h2>
+        <p>I'm a Computer Science graduate from DCRUST University with a strong foundation in backend development, distributed systems, and data science. Currently building production-grade features at Ohanvi Technologies.</p>
+        <p>I previously worked as a Graduate Trainee at KPMG where I improved API response times by 20% and reduced defects by 15% through rigorous black-box testing. I love tackling complex backend challenges.</p>
+        <div class="about-highlight">
+          <blockquote>"Clean code, scalable systems, and continuous learning — that's what drives me."</blockquote>
+        </div>
+      </div>
+      <div class="reveal" style="transition-delay: 0.15s;">
+        <span class="label" style="margin-bottom:1.5rem; display:block;">Core Skills</span>
+        <ul class="about-list">
+          <li>Java & Spring Boot</li>
+          <li>PostgreSQL & SQL</li>
+          <li>Docker & Kubernetes</li>
+          <li>Apache Kafka</li>
+          <li>REST APIs</li>
+          <li>Microservices</li>
+          <li>Python & ML</li>
+          <li>Git & CI/CD</li>
+          <li>C++ & DSA</li>
+          <li>HTML / CSS</li>
+        </ul>
+        <div style="margin-top: 2.5rem; display:flex; gap: 1rem; flex-wrap: wrap;">
+          <a href="experience.html" class="btn btn-filled">Work Experience →</a>
+          <a href="projects.html" class="btn btn-outline">Projects →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="foot-name">Aanchal · Software Engineer</span>
+  <div class="foot-links">
+    <a href="index.html">Home</a>
+    <a href="experience.html">Experience</a>
+    <a href="projects.html">Projects</a>
+    <a href="contact.html">Contact</a>
+  </div>
+  <span class="foot-copy">© 2025 Aanchal</span>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
